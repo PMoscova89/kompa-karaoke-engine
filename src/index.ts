@@ -1,32 +1,56 @@
-import fs from "fs";
-import path from "path";
-import { runKaraokeWorkflow } from "./workflows/run-karaoke-workflow";
+import path from "node:path";
+import { existsSync } from "node:fs";
+import { runKaraokeWorkflow } from "./workflows/run-karaoke-workflow.js";
+import type { KaraokeInput } from "./types/karaoke.js";
 
-const inputPath = process.argv[2];
+function getFlagValue(flagName: string): string | undefined {
+  const flagIndex = process.argv.indexOf(flagName);
 
-if (!inputPath) {
-  console.error("Please provide a path to a song file.");
-  process.exit(1);
+  if (flagIndex === -1) {
+    return undefined;
+  }
+
+  return process.argv[flagIndex + 1];
 }
 
-const resolvedPath = path.resolve(inputPath);
+function resolveAndValidatePath(filePath: string, label: string): string {
+  const resolvedPath = path.resolve(filePath);
 
-if (!fs.existsSync(resolvedPath)) {
-  console.error(`File not found: ${resolvedPath}`);
-  process.exit(1);
+  if (!existsSync(resolvedPath)) {
+    throw new Error(`${label} not found: ${resolvedPath}`);
+  }
+
+  return resolvedPath;
 }
 
-async function main() {
+async function main(): Promise<void> {
   try {
-    const result = await runKaraokeWorkflow({
-      filePath: resolvedPath,
-    });
+    const audioArg = getFlagValue("--audio");
+    const lyricsArg = getFlagValue("--lyrics");
 
-    console.log("Karaoke output:");
-    console.log(result);
+    if (!audioArg) {
+      throw new Error(
+        "Missing required --audio argument. Example: npm run dev -- --audio ./input/chokola.mp3"
+      );
+    }
+
+  const input: KaraokeInput = {
+  audioPath: resolveAndValidatePath(audioArg, "Audio file"),
+};
+
+if (lyricsArg) {
+  input.lyricsPath = resolveAndValidatePath(lyricsArg, "Lyrics file");
+}
+
+    const result = await runKaraokeWorkflow(input);
+
+console.log("Karaoke video output:");
+console.log(result);
   } catch (error) {
-    console.error("Something went wrong:");
-    console.error(error);
+    const message =
+      error instanceof Error ? error.message : "Unknown error occurred";
+
+    console.error(message);
     process.exit(1);
   }
 }

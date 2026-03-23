@@ -1,5 +1,47 @@
+# ========================
+# Node / TypeScript
+# ========================
 node_modules/
-.DS_Store
 dist/
+build/
 .env
-*.local
+.env.local
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ========================
+# Python
+# ========================
+python/.venv/
+python/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ========================
+# FFmpeg / Generated Output
+# ========================
+output/
+*.mp4
+*.ass
+*.srt
+
+# ========================
+# OS / Editor junk
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ========================
+# Misc temp files
+# ========================
+*.log
+*.tmp
+*.cache

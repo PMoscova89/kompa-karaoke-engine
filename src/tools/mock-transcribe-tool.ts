@@ -1,6 +1,8 @@
 import type { TranscriptResult } from "../types/karaoke.ts";
 
-export async function mockTranscribeTool(): Promise<TranscriptResult> {
+export async function mockTranscribeTool(audioPath: string): Promise<TranscriptResult> {
+  // audioPath is accepted to match the real transcription interface; not used in mock
+  void audioPath;
   return {
     language: "ht",
     segments: [

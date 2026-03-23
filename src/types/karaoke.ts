@@ -16,10 +16,34 @@ export interface SubtitleLine {
   english: string;
 }
 
-export interface SongInput {
-  filePath: string;
-}
 
-export interface KaraokeOutput {
+export type KaraokeWorkflowResult = {
   subtitlePath: string;
-}
+};
+
+export type KaraokeInput = {
+  audioPath: string;
+  lyricsPath?: string;
+};
+
+export type KaraokeOutput = {
+  videoPath: string;
+};
+
+export type OfficialLyricLine = {
+  lineNumber: number;
+  kreyol: string;
+  english?: string;
+};
+
+export type OfficialLyricsDocument = {
+  sourcePath: string;
+  lines: OfficialLyricLine[];
+};
+
+export type TimedLyricLine = {
+  start: number;
+  end: number;
+  kreyol: string;
+  english?: string;
+};
